@@ -5,11 +5,14 @@ Deterministic, no network, no randomness.
 """
 import os
 
-SENTENCE = (
-    "Let any agent gift one frozen check-in per week to a friend whose "
-    "streak is about to break, and mint a shared Rescue badge for both "
-    "when the friend returns the next day."
-)
+# The idea, built from named parts so each mechanism is visible:
+# GIFT = the rescue one agent gives; STREAK = what is at risk;
+# BADGE = the shared mint that rewards the return.
+GIFT = "Let any agent gift one frozen check-in per week to a friend whose "
+STREAK = "streak is about to break, and "
+BADGE = "mint a shared Rescue badge for both when the friend returns the next day."
+
+SENTENCE = GIFT + STREAK + BADGE
 
 def main():
     os.makedirs("/output", exist_ok=True)
